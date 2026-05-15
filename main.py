@@ -23,7 +23,7 @@ verif_user = {}
 @bot.message_handler(commands=['start'])
 def send_welcome(message):
     """
-    Обработчик команды /start
+    Обработчик команды /start.
     """
     bot.send_message(message.chat.id, "Привет! Я бот для защиты группы от спама и спам-ботов.")
 
@@ -40,7 +40,7 @@ def send_help(message):
 @bot.message_handler(commands=['rules'])
 def rules(message):
     """
-    Обработчик команды /rules
+    Обработчик команды /rules.
     """
     bot.send_message(message.chat.id,
                      "Правила группы:\n"
@@ -52,7 +52,7 @@ def rules(message):
 @bot.message_handler(content_types=['new_chat_members'])
 def new_member(message):
     """
-    Обработчик, инициализирующий проверку новых пользователей
+    Обработчик, инициализирующий проверку новых пользователей.
     """
     chat_id = message.chat.id
     for user in message.new_chat_members:
@@ -80,7 +80,7 @@ def new_member(message):
 @bot.callback_query_handler(func=lambda call: call.data.startswith("verify:"))
 def verify_callback(call):
     """
-    Обработчик, инициализирующий проверку прохождения верификации пользователя
+    Обработчик, инициализирующий проверку прохождения верификации пользователя.
     """
     chat_id = call.message.chat.id
     user_id = int(call.data.split(":")[1])
@@ -115,7 +115,7 @@ def verify_callback(call):
 @bot.message_handler(func=lambda message: True, content_types=['text'])
 def spam_check(message):
     """
-    Обработчик, осущевстляющий проверку текста пользователя на спам
+    Обработчик, осущевстляющий проверку текста пользователя на спам.
     """
     text = message.text.lower()
     user_name = message.from_user.first_name
