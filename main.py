@@ -4,6 +4,7 @@ from telebot import types
 from telebot.apihelper import verify_user
 from telebot.types import ChatPermissions
 
+
 telegram_token = "your_api_token"
 bot = telebot.TeleBot(telegram_token)
 bot = TeleBot(telegram_token)
@@ -19,7 +20,7 @@ stop_words = [
 verif_user = {}
 
 
-@bot.message_handler(commands=['start']
+@bot.message_handler(commands=['start'])
 def send_welcome(message):
     """
     Обработчик команды /start
